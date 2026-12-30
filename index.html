@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Schedule Shooting — Digital Learning Content - Gacoan Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #272660;
+      --navy-hover: #1d1c4a;
+      --gold: #cbaa28;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --line: #e2e8f0;
+      --line-soft: #f1f5f9;
+      --text: #0f172a;
+      --muted: #64748b;
+      --bakso-bg: #eff6ff;
+      --bakso-bd: #3b82f6;
+      --bakso-tx: #1d4ed8;
+      --mie-bg: #faf5ff;
+      --mie-bd: #a855f7;
+      --mie-tx: #7e22ce;
+      --lain-bg: #f1f5f9;
+      --lain-bd: #64748b;
+      --lain-tx: #334155;
+      --done-bg: #dcfce7;
+      --done-tx: #166534;
+      --hold-bg: #fef3c7;
+      --hold-tx: #92400e;
+      --sched-bg: #e0f2fe;
+      --sched-tx: #075985;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15,23,42,.06), 0 1px 2px rgba(15,23,42,.04);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* Header */
+    .topbar {
+      background: var(--card);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand svg {
+      height: 36px;
+      width: auto;
+      display: block;
+    }
+    .brand-divider {
+      width: 1px;
+      height: 28px;
+      background: var(--line);
+    }
+    .brand-title {
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-title h1 {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+    .brand-title span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid var(--line);
+    }
+    .sync-badge.live {
+      background: #ecfdf5;
+      color: #065f46;
+      border-color: #a7f3d0;
+    }
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #94a3b8;
+    }
+    .sync-badge.live .sync-dot { background: #10b981; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--text);
+      transition: .15s ease;
+      font-family: inherit;
+    }
+    .btn:hover { background: #f8fafc; border-color: #cbd5e1; }
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .btn-primary:hover { background: var(--navy-hover); border-color: var(--navy-hover); }
+    .btn-danger {
+      background: #fff;
+      color: #b91c1c;
+      border-color: #fecaca;
+    }
+    .btn-danger:hover { background: #fef2f2; }
+    .btn-icon {
+      padding: 8px;
+      width: 34px;
+      height: 34px;
+    }
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* KPI Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .kpi-val {
+      font-family: 'Poppins', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 2px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--navy);
+      border-radius: 999px;
+      transition: width .25s ease;
+    }
+
+    /* Tabs */
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .tabs {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .tab-btn:hover { color: var(--navy); }
+    .tab-btn.active {
+      color: var(--navy);
+      border-bottom-color: var(--navy);
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .input, .select, .textarea {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 13px;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(39,38,96,.1);
+    }
+    .search-input {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    /* List / Day Group */
+    .day-group {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .day-header {
+      background: #f8fafc;
+      border-bottom: 1px solid var(--line);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .day-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .day-meta {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .item-row {
+      display: grid;
+      grid-template-columns: 34px minmax(220px, 1.8fr) 110px 80px minmax(140px, 1fr) minmax(130px, 1fr) 92px 86px;
+      gap: 10px;
+      align-items: center;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line-soft);
+      border-left: 4px solid transparent;
+      transition: background .12s ease;
+    }
+    .item-row:last-child { border-bottom: none; }
+    .item-row:hover { background: #f8fafc; }
+    .item-row.cat-bakso { border-left-color: var(--bakso-bd); }
+    .item-row.cat-mie { border-left-color: var(--mie-bd); }
+    .item-row.cat-lainnya { border-left-color: var(--lain-bd); }
+    .item-row.is-done { opacity: .78; }
+    .item-row.is-done .item-title { text-decoration: line-through; color: var(--muted); }
+
+    .check-done {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      accent-color: var(--navy);
+    }
+    .item-title {
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.35;
+    }
+    .item-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+    .ext-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--navy);
+      text-decoration: none;
+      background: #eef2ff;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-top: 4px;
+    }
+    .ext-link:hover { background: #e0e7ff; }
+
+    /* Pills & Badges */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .pill-bakso { background: var(--bakso-bg); color: var(--bakso-tx); border: 1px solid #bfdbfe; }
+    .pill-mie { background: var(--mie-bg); color: var(--mie-tx); border: 1px solid #e9d5ff; }
+    .pill-lainnya { background: var(--lain-bg); color: var(--lain-tx); border: 1px solid #cbd5e1; }
+    .pill-done { background: var(--done-bg); color: var(--done-tx); }
+    .pill-hold { background: var(--hold-bg); color: var(--hold-tx); }
+    .pill-sched { background: var(--sched-bg); color: var(--sched-tx); }
+    .pill-type { background: #f8fafc; color: #334155; border: 1px solid var(--line); }
+
+    .pic-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .pic-chip {
+      font-size: 11px;
+      font-weight: 500;
+      background: #f1f5f9;
+      color: #334155;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .row-actions {
+      display: flex;
+      gap: 4px;
+      justify-content: flex-end;
+    }
+
+    /* Kanban Board */
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .board-col {
+      background: #f1f5f9;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px;
+      min-height: 260px;
+    }
+    .board-col.drag-over {
+      background: #e0e7ff;
+      border-color: var(--navy);
+    }
+    .board-col-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding: 0 2px;
+    }
+    .board-col-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .board-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      cursor: grab;
+      box-shadow: var(--shadow);
+    }
+    .board-card:active { cursor: grabbing; }
+    .board-card-cat {
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      text-align: center;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin: 8px 0;
+    }
+    .board-card-cat.bakso { background: #2563eb; }
+    .board-card-cat.mie { background: #9333ea; }
+    .board-card-cat.lainnya { background: #475569; }
+    .board-card-meta {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    /* Timeline / Gantt */
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      box-shadow: var(--shadow);
+    }
+    .gantt-table {
+      width: max-content;
+      min-width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    .gantt-table th, .gantt-table td {
+      border: 1px solid var(--line-soft);
+      padding: 6px 5px;
+      text-align: center;
+    }
+    .gantt-table thead th {
+      background: var(--navy);
+      color: #fff;
+      font-weight: 600;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+    .gantt-table th.sticky-col, .gantt-table td.sticky-col {
+      position: sticky;
+      left: 0;
+      background: #fff;
+      z-index: 3;
+      text-align: left;
+      padding: 8px 12px;
+      min-width: 240px;
+      max-width: 280px;
+      border-right: 2px solid var(--line);
+    }
+    .gantt-table thead th.sticky-col {
+      background: var(--navy);
+      z-index: 4;
+    }
+    .gantt-table td.weekend { background: #f8fafc; }
+    .gantt-table td.today-col { background: #eef2ff; }
+    .gantt-cell {
+      cursor: pointer;
+      min-width: 28px;
+      height: 36px;
+    }
+    .gantt-cell:hover { background: #e2e8f0; }
+    .gantt-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .gantt-dot.bakso { background: #2563eb; }
+    .gantt-dot.mie { background: #9333ea; }
+    .gantt-dot.lainnya { background: #475569; }
+    .gantt-dot.hold { background: var(--gold); }
+    .gantt-dot.done { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #10b981; }
+
+    /* Call Sheet */
+    .callsheet-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .callsheet-days {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .callsheet-paper {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .cs-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--navy);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .cs-head svg { height: 42px; width: auto; }
+    .cs-info-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .cs-box {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .cs-box-label {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .cs-box-val {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 2px;
+    }
+    .cs-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .cs-table th, .cs-table td {
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .cs-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 580px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(15,23,42,.2);
+    }
+    .modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-head h2 {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      font-size: 16px;
+      color: var(--navy);
+    }
+    .modal-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+    }
+    .pic-toggle-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pic-toggle {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+    }
+    .pic-toggle.selected {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .modal-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Empty State */
+    .empty {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      background: #fff;
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+    }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .toast {
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      box-shadow: 0 8px 24px rgba(15,23,42,.25);
+    }
+    .toast.err { background: #b91c1c; }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+      .item-row {
+        grid-template-columns: 28px 1fr auto;
+        gap: 6px 10px;
+      }
+      .col-hide-md { grid-column: 2 / -1; }
+      .board-grid { grid-template-columns: 1fr; }
+      .cs-info-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .form-grid { grid-template-columns: 1fr; }
+      .brand-divider { display: none; }
+      .container { padding: 14px; }
+    }
+
+    /* Print Call Sheet */
+    @media print {
+      .topbar, .kpi-grid, .tabs-bar, .filter-bar, .callsheet-controls, .toast-wrap, .no-print {
+        display: none !important;
+      }
+      body { background: #fff; }
+      .container { padding: 0; max-width: 100%; }
+      .callsheet-paper { border: none; box-shadow: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <!-- Logo Asli Gacoan Academy (Transparan) -->
+        <svg viewBox="0 0 289 100" xmlns="http://www.w3.org/2000/svg" aria-label="Gacoan Academy">
+          <path fill="#282560" d="M 33.4 0.5 L 41.2 8.8 L 33.6 17.0 C 22.8 17.3 15.8 25.0 15.8 35.8 C 15.8 46.8 23.2 54.8 34.4 54.8 C 38.0 54.8 41.2 53.8 43.8 52.3 L 43.8 55.6 L 49.0 55.6 L 49.0 33.4 L 58.3 24.4 L 67.7 33.4 L 67.7 67.2 C 67.7 86.8 53.0 99.4 33.5 99.4 C 19.8 99.4 8.8 92.2 3.2 81.8 L 14.8 76.2 C 18.8 83.2 25.4 86.8 33.8 86.8 C 45.4 86.8 52.4 78.6 52.4 66.8 L 52.4 65.0 C 46.4 67.6 40.0 69.0 33.4 69.0 C 13.0 69.0 0.5 55.4 0.5 35.6 C 0.5 15.8 14.0 0.5 33.4 0.5 Z"/>
+          <polygon fill="#CBAA28" points="37.6,0.5 67.7,0.5 67.7,28.8 58.3,20.1 49.0,28.8 49.0,17.2 37.6,17.2 45.2,8.8"/>
+          <text x="76.5" y="34.5" fill="#282560" font-family="Poppins, sans-serif" font-weight="800" font-size="44.5" textLength="211.9" lengthAdjust="spacingAndGlyphs">GACOAN</text>
+          <text x="76.5" y="72.5" fill="#282560" font-family="Poppins, sans-serif" font-weight="800" font-size="39.5" textLength="211.9" lengthAdjust="spacingAndGlyphs">ACADEMY</text>
+          <rect x="76.5" y="82.3" width="211.9" height="17.1" fill="#282560"/>
+          <text x="182.45" y="93.9" text-anchor="middle" fill="#FFFFFF" font-family="Poppins, sans-serif" font-weight="700" font-size="9.5" letter-spacing="1.6" textLength="194" lengthAdjust="spacing">GUIDING YOUR LEARNING JOURNEY</text>
+        </svg>
+        <div class="brand-divider"></div>
+        <div class="brand-title">
+          <h1>Schedule Shooting</h1>
+          <span>Tim Digital Learning Content · Desember 2026</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span id="syncBadge" class="sync-badge"><span class="sync-dot"></span> <span id="syncText">Data Lokal</span></span>
+        <button class="btn" id="btnRefresh" title="Muat ulang data">Refresh</button>
+        <button class="btn" id="btnExportCsv">Export CSV</button>
+        <button class="btn btn-primary" id="btnAdd">+ Tambah Jadwal</button>
+        <button class="btn btn-icon" id="btnSettings" title="Pengaturan Koneksi Spreadsheet">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.09a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- KPI -->
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <!-- TABS -->
+    <div class="tabs-bar">
+      <nav class="tabs" id="tabs">
+        <button class="tab-btn active" data-tab="list">Daftar Jadwal</button>
+        <button class="tab-btn" data-tab="board">Board Status</button>
+        <button class="tab-btn" data-tab="calendar">Kalender (1–31 Des)</button>
+        <button class="tab-btn" data-tab="callsheet">Call Sheet & Cetak</button>
+      </nav>
+    </div>
+
+    <!-- FILTERS -->
+    <section class="filter-bar" id="filterBar">
+      <input type="text" class="input search-input" id="fSearch" placeholder="Cari judul materi, lokasi, atau catatan..." />
+      <select class="select" id="fCat">
+        <option value="">Kategori: Semua</option>
+        <option value="SOC Bakso">SOC Bakso</option>
+        <option value="SOC Mie">SOC Mie</option>
+        <option value="Lainnya">Lainnya</option>
+      </select>
+      <select class="select" id="fType">
+        <option value="">Tipe: Semua</option>
+        <option value="Video">Video</option>
+        <option value="Foto">Foto</option>
+      </select>
+      <select class="select" id="fStatus">
+        <option value="">Status: Semua</option>
+        <option value="Scheduled">Terjadwal</option>
+        <option value="Hold">Hold</option>
+        <option value="Unscheduled">Tanpa Tanggal</option>
+        <option value="Done">Selesai</option>
+      </select>
+      <select class="select" id="fPic">
+        <option value="">PIC: Semua</option>
+      </select>
+      <button class="btn btn-sm" id="btnResetFilter">Reset Filter</button>
+    </section>
+
+    <!-- VIEWS -->
+    <section id="viewContainer"></section>
+  </main>
+
+  <!-- MODAL TAMBAH / EDIT -->
+  <div class="modal-backdrop" id="editModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="editModalTitle">Tambah Jadwal Shooting</h2>
+        <button class="btn btn-icon" id="closeEditModal">✕</button>
+      </div>
+      <form id="editForm">
+        <div class="modal-body">
+          <input type="hidden" id="mId" />
+          <div class="field">
+            <label for="mTitle">Judul Materi *</label>
+            <input type="text" id="mTitle" class="input" required placeholder="Contoh: Revamp Video Station Kasir" />
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="mCat">Kategori</label>
+              <select id="mCat" class="select">
+                <option value="SOC Bakso">SOC Bakso</option>
+                <option value="SOC Mie">SOC Mie</option>
+                <option value="Lainnya">Lainnya</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="mType">Tipe Konten</label>
+              <select id="mType" class="select">
+                <option value="Video">Video</option>
+                <option value="Foto">Foto</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="mDate">Tanggal Shooting</label>
+              <input type="date" id="mDate" class="input" />
+            </div>
+            <div class="field">
+              <label for="mTime">Jam Shooting</label>
+              <input type="text" id="mTime" class="input" placeholder="Contoh: Jam 7:30 / Closing Resto" />
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="mLoc">Lokasi</label>
+              <input type="text" id="mLoc" class="input" list="locList" placeholder="Contoh: Bakso Gacoan Malang" />
+              <datalist id="locList">
+                <option value="Bakso Gacoan Malang"></option>
+                <option value="Mie Gacoan Kepanjen"></option>
+                <option value="Mie Gacoan Sukun"></option>
+                <option value="HO PPA"></option>
+              </datalist>
+            </div>
+            <div class="field">
+              <label for="mStatus">Status</label>
+              <select id="mStatus" class="select">
+                <option value="Scheduled">Terjadwal</option>
+                <option value="Hold">Hold</option>
+                <option value="Unscheduled">Tanpa Tanggal</option>
+                <option value="Done">Selesai (Done)</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label>PIC Tim (pilih satu atau lebih)</label>
+            <div class="pic-toggle-wrap" id="mPicWrap"></div>
+          </div>
+          <div class="field">
+            <label for="mNotes">Catatan / Brief</label>
+            <textarea id="mNotes" class="textarea" rows="3" placeholder="Contoh: Siapkan equipment khusus bakso..."></textarea>
+          </div>
+          <div class="field">
+            <label for="mLink">Link Referensi / Canva / Drive (Opsional)</label>
+            <input type="url" id="mLink" class="input" placeholder="https://..." />
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-danger" id="btnDeleteItem" style="visibility:hidden">Hapus</button>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn" id="cancelEditModal">Batal</button>
+            <button type="submit" class="btn btn-primary" id="btnSaveItem">Simpan</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL PENGATURAN KONEKSI SPREADSHEET -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Koneksi Google Spreadsheet</h2>
+        <button class="btn btn-icon" id="closeSettingsModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label for="sApiUrl">URL Web App Google Apps Script (/exec)</label>
+          <input type="url" id="sApiUrl" class="input" placeholder="https://script.google.com/macros/s/AKfycbxe-JY5UrV82mAimk7zQcFBfInekVMqf0jgtgflDj_6yKGm7Hi3kF0fXukoCXGKmLg_/exec" />
+          <small style="color:var(--muted); font-size:12px;">
+            Kosongkan jika masih ingin mencoba dengan data lokal. Setelah <b>Code.gs</b> di-deploy sebagai Web App (<i>Execute as: Me</i>, <i>Access: Anyone</i>), tempel URL <b>/exec</b> di sini — atau tanam permanen di baris <code>DEFAULT_API_URL</code> dalam file <code>index.html</code> sebelum upload ke GitHub Pages.
+          </small>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" id="btnSaveApi">Simpan & Tarik Data Live</button>
+          <button class="btn" id="btnResetLocal">Reset ke Snapshot Awal</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <script>
+    /**
+     * =========================================================================
+     * KONFIGURASI HOSTING (GITHUB PAGES + GOOGLE SPREADSHEET)
+     * Tempel URL Web App Google Apps Script (/exec) Anda di bawah ini agar
+     * semua anggota tim yang membuka link otomatis terhubung ke Spreadsheet.
+     * =========================================================================
+     */
+    const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbxe-JY5UrV82mAimk7zQcFBfInekVMqf0jgtgflDj_6yKGm7Hi3kF0fXukoCXGKmLg_/exec';
+
+    const STORAGE_DATA_KEY = 'gacoan_shooting_simple_v1';
+    const STORAGE_API_KEY = 'gacoan_shooting_api_url_v1';
+    const TEAM_PICS = ['Adit', 'Andin', 'Bagoes', 'Cahya', 'Fauzi', 'Nila', 'Ruri'];
+    const HARI = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+    const HARI_FULL = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+    const BULAN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+
+    // Data awal dari sheet "Schedule Shooting" — Desember 2026
+    const SEED_DATA = [
+      { id: 'SC-01', no: 1, category: 'SOC Bakso', title: 'Foto 5R', type: 'Foto', pics: ['Fauzi', 'Adit'], location: 'Bakso Gacoan Malang', date: '2026-12-24', time: 'Pagi Jam 8', notes: 'Contoh foto: Foto 5R.jpeg', link: '', done: true, status: 'Done' },
+      { id: 'SC-02', no: 2, category: 'SOC Bakso', title: 'Foto Equipment Resto', type: 'Foto', pics: ['Adit', 'Bagoes', 'Fauzi'], location: 'Bakso Gacoan Malang', date: '2026-12-18', time: 'Sore - Closing', notes: 'List foto bisa lihat disini: Tasklist Kebutuhan Video ke Konten', link: '', done: true, status: 'Done' },
+      { id: 'SC-03', no: 3, category: 'SOC Bakso', title: 'Video Dishwash dengan equipment Bakso', type: 'Video', pics: ['Adit', 'Bagoes'], location: 'Bakso Gacoan Malang', date: '2026-12-16', time: 'Jam 7:30', notes: 'Siapkan equipment dishwash khusus bakso Revamp Bakso Gacoan', link: '', done: true, status: 'Done' },
+      { id: 'SC-04', no: 4, category: 'SOC Bakso', title: 'Revamp Video Penanganan Sampah Resto', type: 'Video', pics: ['Fauzi', 'Andin'], location: 'Bakso Gacoan Malang', date: '2026-12-16', time: 'Jam 7:30', notes: 'Pastikan alur pemilahan sampah jelas Revamp Bakso Gacoan', link: '', done: true, status: 'Done' },
+      { id: 'SC-05', no: 5, category: 'SOC Bakso', title: 'Revamp Video Handling Complain dengan style general', type: 'Video', pics: ['Fauzi', 'Andin', 'Adit', 'Bagoes'], location: 'Bakso Gacoan Malang', date: '2026-12-16', time: 'Jam 7:30', notes: '', link: '', done: true, status: 'Done' },
+      { id: 'SC-06', no: 6, category: 'SOC Bakso', title: 'Revamp Video Pelayanan Buruk Kepada Customer', type: 'Video', pics: ['Fauzi', 'Andin', 'Adit', 'Bagoes'], location: 'Bakso Gacoan Malang', date: '2026-12-16', time: 'Jam 7:30', notes: '', link: '', done: true, status: 'Done' },
+      { id: 'SC-07', no: 7, category: 'SOC Bakso', title: 'Revamp Video station kasir', type: 'Video', pics: ['Fauzi', 'Andin'], location: 'Bakso Gacoan Malang', date: '2026-12-16', time: 'Jam 7:30', notes: 'Tampilkan standar kebersihan & kerapian kasir Revamp Bakso Gacoan', link: '', done: true, status: 'Done' },
+      { id: 'SC-08', no: 8, category: 'SOC Bakso', title: 'Revamp video closing kasir', type: 'Video', pics: ['Fauzi', 'Bagoes', 'Adit'], location: 'Bakso Gacoan Malang', date: '2026-12-18', time: 'Closing Resto', notes: 'Checklist closing kasir lengkap Revamp Bakso Gacoan', link: '', done: true, status: 'Done' },
+      { id: 'SC-09', no: 1, category: 'SOC Mie', title: 'Foto Grooming untuk WCR 2.0', type: 'Foto', pics: [], location: 'Mie Gacoan Sukun', date: '', time: '', notes: 'Link referensi Canva terlampir', link: 'https://www.canva.com/design/DAHT8WjELBk/yfT-FOtkfYYh0VidbVmPjw/edit', done: true, status: 'Done' },
+      { id: 'SC-10', no: 2, category: 'SOC Mie', title: 'Video Thawing Anteroom', type: 'Video', pics: ['Nila', 'Cahya', 'Ruri'], location: 'Mie Gacoan Kepanjen', date: '2026-12-16', time: 'Jam 16:00', notes: 'Perhatikan suhu & durasi thawing standar', link: '', done: true, status: 'Done' },
+      { id: 'SC-11', no: 3, category: 'SOC Mie', title: 'Video Thawing Chiller', type: 'Video', pics: ['Nila', 'Cahya', 'Ruri'], location: 'Mie Gacoan Kepanjen', date: '2026-12-16', time: 'Jam 16:00', notes: 'Shoot close-up label & penataan di chiller', link: '', done: true, status: 'Done' },
+      { id: 'SC-12', no: 1, category: 'Lainnya', title: 'SM - Shoot Ucapan Akhir Tahun', type: 'Video', pics: ['Cahya', 'Bagoes', 'Adit', 'Fauzi'], location: 'HO PPA', date: '2026-12-14', time: 'Jam 8', notes: 'Hold', link: '', done: false, status: 'Hold' }
+    ];
+
+    let items = [];
+    let currentTab = 'list';
+    let selectedCallDate = '';
+    let selectedPics = new Set();
+
+    // Utilities
+    function esc(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function getApiUrl() {
+      const saved = (localStorage.getItem(STORAGE_API_KEY) || '').trim();
+      return saved || (DEFAULT_API_URL || '').trim();
+    }
+    function toast(msg, isErr) {
+      const el = document.createElement('div');
+      el.className = 'toast' + (isErr ? ' err' : '');
+      el.textContent = msg;
+      document.getElementById('toastWrap').appendChild(el);
+      setTimeout(function() { el.remove(); }, 3200);
+    }
+    function formatDate(iso, full) {
+      if (!iso) return 'Tanpa Tanggal';
+      const p = iso.split('-').map(Number);
+      const d = new Date(p[0], p[1] - 1, p[2]);
+      if (isNaN(d.getTime())) return iso;
+      return (full ? HARI_FULL[d.getDay()] : HARI[d.getDay()]) + ', ' + p[2] + ' ' + BULAN[p[1] - 1] + ' ' + p[0];
+    }
+    function catClass(cat) {
+      const c = String(cat || '').toLowerCase();
+      if (c.includes('bakso')) return 'bakso';
+      if (c.includes('mie')) return 'mie';
+      return 'lainnya';
+    }
+    function normStatus(it) {
+      if (it.done || it.status === 'Done') return 'Done';
+      if (it.status === 'Hold') return 'Hold';
+      if (!it.date) return 'Unscheduled';
+      return 'Scheduled';
+    }
+    function statusLabel(st) {
+      if (st === 'Done') return 'Selesai';
+      if (st === 'Hold') return 'Hold';
+      if (st === 'Unscheduled') return 'Tanpa Tanggal';
+      return 'Terjadwal';
+    }
+    function statusPill(st) {
+      if (st === 'Done') return 'pill-done';
+      if (st === 'Hold') return 'pill-hold';
+      if (st === 'Scheduled') return 'pill-sched';
+      return 'pill-lainnya';
+    }
+
+    function updateSyncBadge(mode, text) {
+      const b = document.getElementById('syncBadge');
+      const t = document.getElementById('syncText');
+      b.classList.toggle('live', mode === 'live');
+      t.textContent = text;
+    }
+
+    function saveLocal() {
+      localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(items));
+    }
+
+    function loadLocal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_DATA_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length) return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(SEED_DATA));
+    }
+
+    async function apiCall(action, payload) {
+      const url = getApiUrl();
+      if (!url) return null;
+      const resp = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: action, payload: payload || {} })
+      });
+      return await resp.json();
+    }
+
+    async function syncFromSheet(silent) {
+      const url = getApiUrl();
+      if (!url) {
+        updateSyncBadge('local', 'Data Lokal');
+        return;
+      }
+      updateSyncBadge('loading', 'Menyinkronkan...');
+      try {
+        const res = await fetch(url + '?action=getSchedule');
+        const json = await res.json();
+        if (json && json.ok && Array.isArray(json.data)) {
+          items = json.data;
+          saveLocal();
+          updateSyncBadge('live', 'Terhubung ke Sheet');
+          render();
+          if (!silent) toast('Data berhasil diperbarui dari Google Sheet');
+        } else {
+          throw new Error((json && json.error) || 'Format respons tidak valid');
+        }
+      } catch (err) {
+        updateSyncBadge('local', 'Offline / Lokal');
+        if (!silent) toast('Gagal tarik data: ' + err.message, true);
+      }
+    }
+
+    function getFiltered() {
+      const q = document.getElementById('fSearch').value.trim().toLowerCase();
+      const cat = document.getElementById('fCat').value;
+      const typ = document.getElementById('fType').value;
+      const st = document.getElementById('fStatus').value;
+      const pic = document.getElementById('fPic').value;
+      return items.filter(function(it) {
+        const s = normStatus(it);
+        if (cat && it.category !== cat) return false;
+        if (typ && it.type !== typ) return false;
+        if (st && s !== st) return false;
+        if (pic && !(it.pics || []).includes(pic)) return false;
+        if (q) {
+          const hay = [it.title, it.location, it.notes, it.category, (it.pics || []).join(' ')].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderKpi() {
+      const total = items.length;
+      const bakso = items.filter(function(i) { return i.category === 'SOC Bakso'; }).length;
+      const mie = items.filter(function(i) { return i.category === 'SOC Mie'; }).length;
+      const lain = items.filter(function(i) { return i.category === 'Lainnya'; }).length;
+      const done = items.filter(function(i) { return normStatus(i) === 'Done'; }).length;
+      const pct = total ? Math.round(done / total * 100) : 0;
+
+      document.getElementById('kpiGrid').innerHTML = `
+        <div class="kpi-card"><div class="kpi-label">Total Materi</div><div class="kpi-val">${total}</div></div>
+        <div class="kpi-card"><div class="kpi-label"><span class="dot" style="background:#3b82f6"></span> SOC Bakso</div><div class="kpi-val">${bakso}</div></div>
+        <div class="kpi-card"><div class="kpi-label"><span class="dot" style="background:#a855f7"></span> SOC Mie</div><div class="kpi-val">${mie}</div></div>
+        <div class="kpi-card"><div class="kpi-label"><span class="dot" style="background:#64748b"></span> Lainnya</div><div class="kpi-val">${lain}</div></div>
+        <div class="kpi-card"><div class="kpi-label"><span class="dot" style="background:#10b981"></span> Selesai</div><div class="kpi-val">${done}</div></div>
+        <div class="kpi-card">
+          <div class="kpi-label">Progress</div>
+          <div class="kpi-val">${pct}%</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+        </div>
+      `;
+    }
+
+    function renderListView(list) {
+      if (!list.length) {
+        return `<div class="empty">Tidak ada jadwal yang sesuai filter.</div>`;
+      }
+      const groups = {};
+      list.forEach(function(it) {
+        const key = it.date || 'ZZZ-UNSCHED';
+        if (!groups[key]) groups[key] = [];
+        groups[key].push(it);
+      });
+      const keys = Object.keys(groups).sort();
+
+      return keys.map(function(key) {
+        const rows = groups[key];
+        const isUnsched = key === 'ZZZ-UNSCHED';
+        const title = isUnsched ? 'Belum Ada Tanggal' : formatDate(key, true);
+        const locs = Array.from(new Set(rows.map(function(r) { return r.location; }).filter(Boolean))).join(' · ');
+
+        const rowsHtml = rows.map(function(it) {
+          const cc = catClass(it.category);
+          const st = normStatus(it);
+          const picsHtml = (it.pics || []).length
+            ? it.pics.map(function(p) { return `<span class="pic-chip">${esc(p)}</span>`; }).join('')
+            : `<span style="font-size:12px;color:var(--muted)">Belum ada PIC</span>`;
+          const linkHtml = it.link
+            ? `<a class="ext-link" href="${esc(it.link)}" target="_blank" rel="noopener">Buka Referensi ↗</a>`
+            : '';
+
+          return `
+            <div class="item-row cat-${cc} ${st === 'Done' ? 'is-done' : ''}">
+              <div><input type="checkbox" class="check-done" ${st === 'Done' ? 'checked' : ''} onchange="toggleDone('${esc(it.id)}', this.checked)" title="Tandai selesai" /></div>
+              <div>
+                <div class="item-title">${esc(it.title)}</div>
+                ${it.notes ? `<div class="item-note">${esc(it.notes)}</div>` : ''}
+                ${linkHtml}
+              </div>
+              <div class="col-hide-md"><span class="pill pill-${cc}">${esc(it.category)}</span></div>
+              <div class="col-hide-md"><span class="pill pill-type">${esc(it.type)}</span></div>
+              <div class="col-hide-md" style="font-size:12px;color:#334155">
+                <div><b>${esc(it.time || '-')}</b></div>
+                <div style="color:var(--muted)">${esc(it.location || '-')}</div>
+              </div>
+              <div class="col-hide-md pic-list">${picsHtml}</div>
+              <div class="col-hide-md"><span class="pill ${statusPill(st)}">${statusLabel(st)}</span></div>
+              <div class="row-actions">
+                <button class="btn btn-sm" onclick="openEdit('${esc(it.id)}')">Edit</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="day-group">
+            <div class="day-header">
+              <div class="day-title">${esc(title)} <span style="font-weight:500;color:var(--muted);font-size:12px">(${rows.length} materi)</span></div>
+              <div class="day-meta">
+                ${locs ? `<span>${esc(locs)}</span>` : ''}
+                ${!isUnsched ? `<button class="btn btn-sm" onclick="goCallSheet('${esc(key)}')">Lihat Call Sheet →</button>` : ''}
+              </div>
+            </div>
+            ${rowsHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderBoardView(list) {
+      const cols = [
+        { key: 'Hold', label: 'Hold / Tanpa Tanggal', bg: '#fef3c7', tx: '#92400e', match: function(s) { return s === 'Hold' || s === 'Unscheduled'; } },
+        { key: 'Scheduled', label: 'Terjadwal', bg: '#e0f2fe', tx: '#075985', match: function(s) { return s === 'Scheduled'; } },
+        { key: 'Done', label: 'Selesai', bg: '#dcfce7', tx: '#166534', match: function(s) { return s === 'Done'; } }
+      ];
+
+      return `<div class="board-grid">` + cols.map(function(col) {
+        const cards = list.filter(function(it) { return col.match(normStatus(it)); });
+        const cardsHtml = cards.map(function(it) {
+          const cc = catClass(it.category);
+          return `
+            <div class="board-card" draggable="true" ondragstart="onDragStart(event, '${esc(it.id)}')" onclick="openEdit('${esc(it.id)}')">
+              <div style="font-weight:600;color:var(--text)">${esc(it.title)}</div>
+              <div class="board-card-cat ${cc}">${esc(it.category)} · ${esc(it.type)}</div>
+              <div class="board-card-meta">
+                <div>📅 ${esc(formatDate(it.date))} ${it.time ? '· ' + esc(it.time) : ''}</div>
+                <div>📍 ${esc(it.location || '-')}</div>
+                <div>👥 ${esc((it.pics || []).join(', ') || 'Belum ada PIC')}</div>
+              </div>
+            </div>
+          `;
+        }).join('') || `<div style="font-size:12px;color:var(--muted);text-align:center;padding:24px 8px">Tarik kartu ke sini</div>`;
+
+        return `
+          <div class="board-col" ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDropStatus(event, '${col.key}')">
+            <div class="board-col-head">
+              <span class="board-col-title" style="background:${col.bg};color:${col.tx}">${col.label}</span>
+              <span style="font-size:12px;font-weight:700;color:var(--muted)">${cards.length}</span>
+            </div>
+            ${cardsHtml}
+          </div>
+        `;
+      }).join('') + `</div>`;
+    }
+
+    function renderCalendarView(list) {
+      const year = 2026, month = 12, days = 31;
+      let th1 = `<th class="sticky-col" rowspan="2">Materi / PIC</th>`;
+      let th2 = '';
+      for (let d = 1; d <= days; d++) {
+        const wd = new Date(year, month - 1, d).getDay();
+        th1 += `<th>${d}</th>`;
+        th2 += `<th style="font-size:10px;opacity:.85">${HARI[wd]}</th>`;
+      }
+
+      const rows = list.map(function(it) {
+        const cc = catClass(it.category);
+        const st = normStatus(it);
+        const dayNum = (it.date && it.date.startsWith('2026-12-')) ? Number(it.date.slice(8, 10)) : 0;
+        let tds = `<td class="sticky-col">
+          <div style="font-weight:600;cursor:pointer" onclick="openEdit('${esc(it.id)}')">${esc(it.title)}</div>
+          <div style="font-size:11px;color:var(--muted)">${esc(it.category)} · ${esc((it.pics || []).join(', ') || '-')}</div>
+        </td>`;
+        for (let d = 1; d <= days; d++) {
+          const wd = new Date(year, month - 1, d).getDay();
+          const cls = (d === 30 ? 'today-col ' : '') + ((wd === 0 || wd === 6) ? 'weekend ' : '') + 'gantt-cell';
+          const iso = '2026-12-' + String(d).padStart(2, '0');
+          const dot = d === dayNum
+            ? `<span class="gantt-dot ${st === 'Hold' ? 'hold' : cc} ${st === 'Done' ? 'done' : ''}" title="${esc(it.title)} (${esc(it.time || '')})"></span>`
+            : '';
+          tds += `<td class="${cls}" onclick="moveDate('${esc(it.id)}','${iso}')">${dot}</td>`;
+        }
+        return `<tr>${tds}</tr>`;
+      }).join('');
+
+      return `
+        <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">Tip: Klik kotak tanggal untuk memindahkan jadwal ke tanggal tersebut.</div>
+        <div class="table-wrap">
+          <table class="gantt-table">
+            <thead><tr>${th1}</tr><tr>${th2}</tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderCallSheetView() {
+      const dates = Array.from(new Set(items.map(function(i) { return i.date; }).filter(Boolean))).sort();
+      if (!dates.length) return `<div class="empty">Belum ada jadwal bertanggal untuk dibuatkan Call Sheet.</div>`;
+      if (!selectedCallDate || !dates.includes(selectedCallDate)) selectedCallDate = dates[0];
+
+      const dayItems = items.filter(function(i) { return i.date === selectedCallDate; });
+      const videos = dayItems.filter(function(i) { return i.type === 'Video'; }).length;
+      const fotos = dayItems.filter(function(i) { return i.type === 'Foto'; }).length;
+      const locs = Array.from(new Set(dayItems.map(function(i) { return i.location; }).filter(Boolean)));
+      const crews = Array.from(new Set(dayItems.reduce(function(a, b) { return a.concat(b.pics || []); }, []))).sort();
+
+      const dayBtns = dates.map(function(d, idx) {
+        return `<button class="btn btn-sm ${d === selectedCallDate ? 'btn-primary' : ''}" onclick="selectedCallDate='${esc(d)}';render()">Day ${idx + 1} · ${d.slice(8, 10)} Des</button>`;
+      }).join('');
+
+      const tableRows = dayItems.map(function(it, i) {
+        return `<tr>
+          <td>${i + 1}</td>
+          <td><b>${esc(it.title)}</b>${it.link ? `<br><a href="${esc(it.link)}" target="_blank" style="font-size:11px">Link Referensi ↗</a>` : ''}</td>
+          <td>${esc(it.category)}</td>
+          <td>${esc(it.type)}</td>
+          <td>${esc(it.location || '-')}</td>
+          <td>${esc(it.time || '-')}</td>
+          <td>${esc((it.pics || []).join(', ') || '-')}</td>
+          <td>${esc(it.notes || '-')}</td>
+        </tr>`;
+      }).join('');
+
+      return `
+        <div class="callsheet-controls no-print">
+          <div class="callsheet-days">${dayBtns}</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-sm" onclick="copyCallSheetWA()">Salin untuk WA</button>
+            <button class="btn btn-sm btn-primary" onclick="window.print()">Cetak / Simpan PDF</button>
+          </div>
+        </div>
+        <div class="callsheet-paper">
+          <div class="cs-head">
+            <svg viewBox="0 0 289 100" xmlns="http://www.w3.org/2000/svg">
+              <path fill="#282560" d="M 33.4 0.5 L 41.2 8.8 L 33.6 17.0 C 22.8 17.3 15.8 25.0 15.8 35.8 C 15.8 46.8 23.2 54.8 34.4 54.8 C 38.0 54.8 41.2 53.8 43.8 52.3 L 43.8 55.6 L 49.0 55.6 L 49.0 33.4 L 58.3 24.4 L 67.7 33.4 L 67.7 67.2 C 67.7 86.8 53.0 99.4 33.5 99.4 C 19.8 99.4 8.8 92.2 3.2 81.8 L 14.8 76.2 C 18.8 83.2 25.4 86.8 33.8 86.8 C 45.4 86.8 52.4 78.6 52.4 66.8 L 52.4 65.0 C 46.4 67.6 40.0 69.0 33.4 69.0 C 13.0 69.0 0.5 55.4 0.5 35.6 C 0.5 15.8 14.0 0.5 33.4 0.5 Z"/>
+              <polygon fill="#CBAA28" points="37.6,0.5 67.7,0.5 67.7,28.8 58.3,20.1 49.0,28.8 49.0,17.2 37.6,17.2 45.2,8.8"/>
+              <text x="76.5" y="34.5" fill="#282560" font-family="Poppins, sans-serif" font-weight="800" font-size="44.5" textLength="211.9" lengthAdjust="spacingAndGlyphs">GACOAN</text>
+              <text x="76.5" y="72.5" fill="#282560" font-family="Poppins, sans-serif" font-weight="800" font-size="39.5" textLength="211.9" lengthAdjust="spacingAndGlyphs">ACADEMY</text>
+              <rect x="76.5" y="82.3" width="211.9" height="17.1" fill="#282560"/>
+              <text x="182.45" y="93.9" text-anchor="middle" fill="#FFFFFF" font-family="Poppins, sans-serif" font-weight="700" font-size="9.5" letter-spacing="1.6" textLength="194" lengthAdjust="spacing">GUIDING YOUR LEARNING JOURNEY</text>
+            </svg>
+            <div style="text-align:right">
+              <div style="font-family:Poppins,sans-serif;font-weight:800;font-size:18px;color:var(--navy)">CALL SHEET SHOOTING</div>
+              <div style="font-size:12px;color:var(--muted)">Digital Learning Content Team</div>
+            </div>
+          </div>
+          <div class="cs-info-grid">
+            <div class="cs-box"><div class="cs-box-label">Tanggal</div><div class="cs-box-val">${esc(formatDate(selectedCallDate, true))}</div></div>
+            <div class="cs-box"><div class="cs-box-label">Total Materi</div><div class="cs-box-val">${dayItems.length} (${videos} Video, ${fotos} Foto)</div></div>
+            <div class="cs-box"><div class="cs-box-label">Lokasi</div><div class="cs-box-val">${esc(locs.join(', ') || '-')}</div></div>
+            <div class="cs-box"><div class="cs-box-label">Crew / PIC</div><div class="cs-box-val">${esc(crews.join(', ') || '-')}</div></div>
+          </div>
+          <table class="cs-table">
+            <thead><tr><th>No</th><th>Judul Materi</th><th>Kategori</th><th>Tipe</th><th>Lokasi</th><th>Jam</th><th>PIC</th><th>Catatan</th></tr></thead>
+            <tbody>${tableRows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function render() {
+      renderKpi();
+      const filterBar = document.getElementById('filterBar');
+      filterBar.style.display = currentTab === 'callsheet' ? 'none' : 'flex';
+
+      const list = getFiltered();
+      const container = document.getElementById('viewContainer');
+      if (currentTab === 'list') container.innerHTML = renderListView(list);
+      else if (currentTab === 'board') container.innerHTML = renderBoardView(list);
+      else if (currentTab === 'calendar') container.innerHTML = renderCalendarView(list);
+      else container.innerHTML = renderCallSheetView();
+    }
+
+    // Actions
+    async function toggleDone(id, isDone) {
+      const it = items.find(function(x) { return x.id === id; });
+      if (!it) return;
+      it.done = isDone;
+      it.status = isDone ? 'Done' : (it.date ? 'Scheduled' : 'Unscheduled');
+      saveLocal();
+      render();
+      if (getApiUrl()) {
+        try {
+          await apiCall('updateSchedule', { id: it.id, sheetRow: it.sheetRow, done: isDone, status: it.status });
+          toast('Status tersimpan ke Spreadsheet');
+        } catch (e) { toast('Tersimpan lokal (gagal sync)', true); }
+      }
+    }
+
+    let draggedId = '';
+    function onDragStart(e, id) { draggedId = id; }
+    function onDragOver(e) { e.preventDefault(); e.currentTarget.classList.add('drag-over'); }
+    function onDragLeave(e) { e.currentTarget.classList.remove('drag-over'); }
+    async function onDropStatus(e, targetStatus) {
+      e.preventDefault();
+      e.currentTarget.classList.remove('drag-over');
+      const it = items.find(function(x) { return x.id === draggedId; });
+      if (!it) return;
+      it.status = targetStatus;
+      it.done = targetStatus === 'Done';
+      saveLocal();
+      render();
+      toast('Status dipindah ke ' + statusLabel(targetStatus));
+      if (getApiUrl()) {
+        try {
+          await apiCall('updateSchedule', { id: it.id, sheetRow: it.sheetRow, status: it.status, done: it.done });
+        } catch (err) { toast('Gagal sync ke Sheet', true); }
+      }
+    }
+
+    async function moveDate(id, iso) {
+      const it = items.find(function(x) { return x.id === id; });
+      if (!it || it.date === iso) return;
+      it.date = iso;
+      if (!it.done && it.status === 'Unscheduled') it.status = 'Scheduled';
+      saveLocal();
+      render();
+      toast('Jadwal dipindah ke ' + formatDate(iso));
+      if (getApiUrl()) {
+        try {
+          await apiCall('updateSchedule', { id: it.id, sheetRow: it.sheetRow, date: iso, status: it.status, done: it.done });
+        } catch (e) { toast('Gagal sync tanggal ke Sheet', true); }
+      }
+    }
+
+    function goCallSheet(iso) {
+      selectedCallDate = iso;
+      currentTab = 'callsheet';
+      document.querySelectorAll('.tab-btn').forEach(function(b) {
+        b.classList.toggle('active', b.dataset.tab === 'callsheet');
+      });
+      render();
+    }
+
+    function copyCallSheetWA() {
+      const dayItems = items.filter(function(i) { return i.date === selectedCallDate; });
+      const lines = [
+        '*CALL SHEET SHOOTING — GACOAN ACADEMY*',
+        'Tanggal: *' + formatDate(selectedCallDate, true) + '*',
+        ''
+      ];
+      dayItems.forEach(function(it, i) {
+        lines.push((i + 1) + '. *' + it.title + '* (' + it.category + ' · ' + it.type + ')');
+        lines.push('   Jam: ' + (it.time || '-') + ' | Lokasi: ' + (it.location || '-'));
+        lines.push('   PIC: ' + ((it.pics || []).join(', ') || '-'));
+        if (it.notes) lines.push('   Catatan: ' + it.notes);
+        lines.push('');
+      });
+      navigator.clipboard.writeText(lines.join('\n')).then(function() {
+        toast('Ringkasan Call Sheet disalin — siap tempel ke WA');
+      });
+    }
+
+    function renderPicToggles() {
+      document.getElementById('mPicWrap').innerHTML = TEAM_PICS.map(function(name) {
+        const sel = selectedPics.has(name) ? 'selected' : '';
+        return `<span class="pic-toggle ${sel}" onclick="togglePicSelect('${name}')">${name}</span>`;
+      }).join('');
+    }
+    function togglePicSelect(name) {
+      if (selectedPics.has(name)) selectedPics.delete(name);
+      else selectedPics.add(name);
+      renderPicToggles();
+    }
+
+    function openEdit(id) {
+      const isNew = !id;
+      document.getElementById('editModalTitle').textContent = isNew ? 'Tambah Jadwal Shooting' : 'Edit Jadwal Shooting';
+      document.getElementById('btnDeleteItem').style.visibility = isNew ? 'hidden' : 'visible';
+
+      if (isNew) {
+        document.getElementById('mId').value = '';
+        document.getElementById('mTitle').value = '';
+        document.getElementById('mCat').value = 'SOC Bakso';
+        document.getElementById('mType').value = 'Video';
+        document.getElementById('mDate').value = '';
+        document.getElementById('mTime').value = '';
+        document.getElementById('mLoc').value = '';
+        document.getElementById('mStatus').value = 'Scheduled';
+        document.getElementById('mNotes').value = '';
+        document.getElementById('mLink').value = '';
+        selectedPics = new Set();
+      } else {
+        const it = items.find(function(x) { return x.id === id; });
+        if (!it) return;
+        document.getElementById('mId').value = it.id;
+        document.getElementById('mTitle').value = it.title || '';
+        document.getElementById('mCat').value = it.category || 'SOC Bakso';
+        document.getElementById('mType').value = it.type || 'Video';
+        document.getElementById('mDate').value = it.date || '';
+        document.getElementById('mTime').value = it.time || '';
+        document.getElementById('mLoc').value = it.location || '';
+        document.getElementById('mStatus').value = normStatus(it);
+        document.getElementById('mNotes').value = it.notes || '';
+        document.getElementById('mLink').value = it.link || '';
+        selectedPics = new Set(it.pics || []);
+      }
+      renderPicToggles();
+      document.getElementById('editModal').classList.add('open');
+    }
+
+    function closeEdit() {
+      document.getElementById('editModal').classList.remove('open');
+    }
+
+    function exportCsv() {
+      const headers = ['No', 'Kategori', 'Judul Materi', 'Tipe', 'PIC', 'Lokasi', 'Tanggal', 'Jam', 'Status', 'Catatan', 'Link'];
+      const rows = items.map(function(it, i) {
+        return [
+          i + 1, it.category, it.title, it.type, (it.pics || []).join(', '),
+          it.location, it.date, it.time, statusLabel(normStatus(it)), it.notes, it.link
+        ].map(function(v) { return '"' + String(v || '').replace(/"/g, '""') + '"'; }).join(',');
+      });
+      const csv = '\uFEFF' + [headers.join(',')].concat(rows).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+      a.download = 'Schedule_Shooting_Gacoan_Academy.csv';
+      a.click();
+    }
+
+    // Init Events
+    document.addEventListener('DOMContentLoaded', function() {
+      const picFilter = document.getElementById('fPic');
+      TEAM_PICS.forEach(function(p) {
+        const opt = document.createElement('option');
+        opt.value = p; opt.textContent = p;
+        picFilter.appendChild(opt);
+      });
+
+      items = loadLocal();
+      render();
+      if (getApiUrl()) syncFromSheet(true);
+
+      document.querySelectorAll('.tab-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          currentTab = btn.dataset.tab;
+          document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          render();
+        });
+      });
+
+      ['fSearch', 'fCat', 'fType', 'fStatus', 'fPic'].forEach(function(id) {
+        document.getElementById(id).addEventListener('input', render);
+        document.getElementById(id).addEventListener('change', render);
+      });
+      document.getElementById('btnResetFilter').addEventListener('click', function() {
+        document.getElementById('fSearch').value = '';
+        document.getElementById('fCat').value = '';
+        document.getElementById('fType').value = '';
+        document.getElementById('fStatus').value = '';
+        document.getElementById('fPic').value = '';
+        render();
+      });
+
+      document.getElementById('btnAdd').addEventListener('click', function() { openEdit(''); });
+      document.getElementById('btnExportCsv').addEventListener('click', exportCsv);
+      document.getElementById('btnRefresh').addEventListener('click', function() { syncFromSheet(false); });
+      document.getElementById('closeEditModal').addEventListener('click', closeEdit);
+      document.getElementById('cancelEditModal').addEventListener('click', closeEdit);
+
+      document.getElementById('btnSettings').addEventListener('click', function() {
+        document.getElementById('sApiUrl').value = getApiUrl();
+        document.getElementById('settingsModal').classList.add('open');
+      });
+      document.getElementById('closeSettingsModal').addEventListener('click', function() {
+        document.getElementById('settingsModal').classList.remove('open');
+      });
+      document.getElementById('btnSaveApi').addEventListener('click', function() {
+        const val = document.getElementById('sApiUrl').value.trim();
+        localStorage.setItem(STORAGE_API_KEY, val);
+        document.getElementById('settingsModal').classList.remove('open');
+        syncFromSheet(false);
+      });
+      document.getElementById('btnResetLocal').addEventListener('click', function() {
+        items = JSON.parse(JSON.stringify(SEED_DATA));
+        saveLocal();
+        document.getElementById('settingsModal').classList.remove('open');
+        render();
+        toast('Data direset ke snapshot awal Desember 2026');
+      });
+
+      document.getElementById('editForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const id = document.getElementById('mId').value;
+        const statusVal = document.getElementById('mStatus').value;
+        const payload = {
+          title: document.getElementById('mTitle').value.trim(),
+          category: document.getElementById('mCat').value,
+          type: document.getElementById('mType').value,
+          date: document.getElementById('mDate').value,
+          time: document.getElementById('mTime').value.trim(),
+          location: document.getElementById('mLoc').value.trim(),
+          status: statusVal,
+          done: statusVal === 'Done',
+          pics: Array.from(selectedPics),
+          notes: document.getElementById('mNotes').value.trim(),
+          link: document.getElementById('mLink').value.trim()
+        };
+        if (!payload.title) return;
+
+        if (!id) {
+          const newItem = Object.assign({ id: 'SC-' + Date.now(), no: items.length + 1 }, payload);
+          items.push(newItem);
+          saveLocal(); closeEdit(); render();
+          toast('Jadwal baru ditambahkan');
+          if (getApiUrl()) {
+            try {
+              const res = await apiCall('createSchedule', payload);
+              if (res && res.ok) {
+                newItem.id = res.id;
+                newItem.sheetRow = res.sheetRow;
+                saveLocal();
+              }
+            } catch (err) { toast('Tersimpan lokal (gagal sync)', true); }
+          }
+        } else {
+          const it = items.find(function(x) { return x.id === id; });
+          if (it) Object.assign(it, payload);
+          saveLocal(); closeEdit(); render();
+          toast('Perubahan disimpan');
+          if (getApiUrl() && it) {
+            try {
+              await apiCall('updateSchedule', Object.assign({ id: it.id, sheetRow: it.sheetRow }, payload));
+            } catch (err) { toast('Tersimpan lokal (gagal sync)', true); }
+          }
+        }
+      });
+
+      document.getElementById('btnDeleteItem').addEventListener('click', async function() {
+        const id = document.getElementById('mId').value;
+        const it = items.find(function(x) { return x.id === id; });
+        if (!it) return;
+        items = items.filter(function(x) { return x.id !== id; });
+        saveLocal(); closeEdit(); render();
+        toast('Jadwal dihapus');
+        if (getApiUrl()) {
+          try { await apiCall('deleteSchedule', { id: it.id, sheetRow: it.sheetRow }); }
+          catch (err) { toast('Terhapus lokal (gagal sync)', true); }
+        }
+      });
+
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+          document.getElementById('editModal').classList.remove('open');
+          document.getElementById('settingsModal').classList.remove('open');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
