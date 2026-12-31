@@ -525,7 +525,76 @@
       z-index: 4;
     }
     .gantt-table td.weekend { background: #f8fafc; }
-    .gantt-table td.today-col { background: #eef2ff; }
+    .gantt-table thead th.today-head { background: #2563eb; }
+    .gantt-table td.today-col { background: #eff6ff; }
+    .cal-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .cal-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .cal-month-label {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--navy);
+      min-width: 148px;
+      text-align: center;
+    }
+    .cal-empty-hint {
+      background: #fff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+    .cal-legend {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .cal-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cal-legend-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .cal-legend-dot.done-ring {
+      background: #64748b;
+      box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #10b981;
+    }
+    .cal-legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+      background: #eff6ff;
+      border: 1px solid #2563eb;
+    }
     .gantt-cell {
       cursor: pointer;
       min-width: 28px;
@@ -778,7 +847,7 @@
         <div class="brand-divider"></div>
         <div class="brand-title">
           <h1>Schedule Shooting</h1>
-          <span>Tim Digital Learning Content · Desember 2026</span>
+          <span id="headerSubtitle">Tim Digital Learning Content</span>
         </div>
       </div>
       <div class="top-actions">
@@ -802,7 +871,7 @@
       <nav class="tabs" id="tabs">
         <button class="tab-btn active" data-tab="list">Daftar Jadwal</button>
         <button class="tab-btn" data-tab="board">Board Status</button>
-        <button class="tab-btn" data-tab="calendar">Kalender (1–31 Des)</button>
+        <button class="tab-btn" data-tab="calendar">Kalender</button>
         <button class="tab-btn" data-tab="callsheet">Call Sheet & Cetak</button>
       </nav>
     </div>
@@ -957,7 +1026,7 @@
      * semua anggota tim yang membuka link otomatis terhubung ke Spreadsheet.
      * =========================================================================
      */
-    const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbxe-JY5UrV82mAimk7zQcFBfInekVMqf0jgtgflDj_6yKGm7Hi3kF0fXukoCXGKmLg_/exec';
+    const DEFAULT_API_URL = '';
 
     const STORAGE_DATA_KEY = 'gacoan_shooting_simple_v1';
     const STORAGE_API_KEY = 'gacoan_shooting_api_url_v1';
@@ -965,6 +1034,7 @@
     const HARI = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
     const HARI_FULL = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
     const BULAN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    const BULAN_FULL = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
 
     // Data awal dari sheet "Schedule Shooting" — Desember 2026
     const SEED_DATA = [
@@ -986,6 +1056,9 @@
     let currentTab = 'list';
     let selectedCallDate = '';
     let selectedPics = new Set();
+    const _initNow = new Date();
+    let calYear = _initNow.getFullYear();
+    let calMonth = _initNow.getMonth() + 1; // 1–12
 
     // Utilities
     function esc(s) {
@@ -1077,7 +1150,8 @@
       }
       updateSyncBadge('loading', 'Menyinkronkan...');
       try {
-        const res = await fetch(url + '?action=getSchedule');
+        const sep = url.includes('?') ? '&' : '?';
+        const res = await fetch(url + sep + 'action=getSchedule&_t=' + Date.now());
         const json = await res.json();
         if (json && json.ok && Array.isArray(json.data)) {
           items = json.data;
@@ -1238,43 +1312,130 @@
       }).join('') + `</div>`;
     }
 
+    function updateHeaderSubtitle() {
+      const now = new Date();
+      const el = document.getElementById('headerSubtitle');
+      if (el) {
+        el.textContent = 'Tim Digital Learning Content · ' + BULAN_FULL[now.getMonth()] + ' ' + now.getFullYear();
+      }
+    }
+
+    function changeCalMonth(delta) {
+      calMonth += delta;
+      if (calMonth < 1) { calMonth = 12; calYear -= 1; }
+      if (calMonth > 12) { calMonth = 1; calYear += 1; }
+      render();
+    }
+
+    function jumpCalMonth(year, month) {
+      calYear = year;
+      calMonth = month;
+      render();
+    }
+
+    function goCalToday() {
+      const now = new Date();
+      calYear = now.getFullYear();
+      calMonth = now.getMonth() + 1;
+      render();
+    }
+
+    function formatCallDayLabel(iso, showYear) {
+      const p = String(iso || '').split('-').map(Number);
+      if (p.length !== 3 || isNaN(p[0]) || isNaN(p[1]) || isNaN(p[2])) return iso;
+      return p[2] + ' ' + BULAN[p[1] - 1] + (showYear ? ' ' + p[0] : '');
+    }
+
     function renderCalendarView(list) {
-      const year = 2026, month = 12, days = 31;
+      const days = new Date(calYear, calMonth, 0).getDate();
+      const ymPrefix = calYear + '-' + String(calMonth).padStart(2, '0') + '-';
+      const today = new Date();
+      const isThisMonth = today.getFullYear() === calYear && (today.getMonth() + 1) === calMonth;
+      const todayDate = isThisMonth ? today.getDate() : -1;
+
+      const monthItemsCount = list.filter(function(it) {
+        return it.date && it.date.startsWith(ymPrefix);
+      }).length;
+
+      let emptyHintHtml = '';
+      if (monthItemsCount === 0 && list.length > 0) {
+        const monthMap = {};
+        list.forEach(function(it) {
+          if (it.date && /^\d{4}-\d{2}-\d{2}$/.test(it.date)) {
+            const ym = it.date.slice(0, 7);
+            monthMap[ym] = (monthMap[ym] || 0) + 1;
+          }
+        });
+        const availableMonths = Object.keys(monthMap).sort();
+        if (availableMonths.length) {
+          const jumpBtns = availableMonths.map(function(ym) {
+            const parts = ym.split('-').map(Number);
+            const lbl = BULAN_FULL[parts[1] - 1] + ' ' + parts[0] + ' (' + monthMap[ym] + ')';
+            return `<button class="btn btn-sm" onclick="jumpCalMonth(${parts[0]}, ${parts[1]})">${esc(lbl)}</button>`;
+          }).join('');
+          emptyHintHtml = `
+            <div class="cal-empty-hint">
+              <span>Belum ada jadwal di <b>${BULAN_FULL[calMonth - 1]} ${calYear}</b>. Loncat ke bulan yang memiliki jadwal:</span>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">${jumpBtns}</div>
+            </div>
+          `;
+        }
+      }
+
       let th1 = `<th class="sticky-col" rowspan="2">Materi / PIC</th>`;
       let th2 = '';
       for (let d = 1; d <= days; d++) {
-        const wd = new Date(year, month - 1, d).getDay();
-        th1 += `<th>${d}</th>`;
-        th2 += `<th style="font-size:10px;opacity:.85">${HARI[wd]}</th>`;
+        const wd = new Date(calYear, calMonth - 1, d).getDay();
+        const isToday = d === todayDate;
+        const headCls = isToday ? 'today-head' : '';
+        th1 += `<th class="${headCls}" title="${isToday ? 'Hari ini' : ''}">${d}</th>`;
+        th2 += `<th class="${headCls}" style="font-size:10px;opacity:${isToday ? '1' : '.85'}">${HARI[wd]}</th>`;
       }
 
-      const rows = list.map(function(it) {
+      const rows = list.length ? list.map(function(it) {
         const cc = catClass(it.category);
         const st = normStatus(it);
-        const dayNum = (it.date && it.date.startsWith('2026-12-')) ? Number(it.date.slice(8, 10)) : 0;
+        const dayNum = (it.date && it.date.startsWith(ymPrefix)) ? Number(it.date.slice(8, 10)) : 0;
         let tds = `<td class="sticky-col">
           <div style="font-weight:600;cursor:pointer" onclick="openEdit('${esc(it.id)}')">${esc(it.title)}</div>
           <div style="font-size:11px;color:var(--muted)">${esc(it.category)} · ${esc((it.pics || []).join(', ') || '-')}</div>
         </td>`;
         for (let d = 1; d <= days; d++) {
-          const wd = new Date(year, month - 1, d).getDay();
-          const cls = (d === 30 ? 'today-col ' : '') + ((wd === 0 || wd === 6) ? 'weekend ' : '') + 'gantt-cell';
-          const iso = '2026-12-' + String(d).padStart(2, '0');
+          const wd = new Date(calYear, calMonth - 1, d).getDay();
+          const cls = (d === todayDate ? 'today-col ' : '') + ((wd === 0 || wd === 6) ? 'weekend ' : '') + 'gantt-cell';
+          const iso = ymPrefix + String(d).padStart(2, '0');
           const dot = d === dayNum
-            ? `<span class="gantt-dot ${st === 'Hold' ? 'hold' : cc} ${st === 'Done' ? 'done' : ''}" title="${esc(it.title)} (${esc(it.time || '')})"></span>`
+            ? `<span class="gantt-dot ${st === 'Hold' ? 'hold' : cc} ${st === 'Done' ? 'done' : ''}" title="${esc(it.title)} (${esc(it.time || '-')})"></span>`
             : '';
           tds += `<td class="${cls}" onclick="moveDate('${esc(it.id)}','${iso}')">${dot}</td>`;
         }
         return `<tr>${tds}</tr>`;
-      }).join('');
+      }).join('') : `<tr><td colspan="${days + 1}" style="padding:24px;color:var(--muted);">Tidak ada jadwal yang sesuai filter.</td></tr>`;
 
       return `
-        <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">Tip: Klik kotak tanggal untuk memindahkan jadwal ke tanggal tersebut.</div>
+        <div class="cal-toolbar">
+          <div class="cal-nav">
+            <button class="btn btn-sm" onclick="changeCalMonth(-1)">‹ Bulan Lalu</button>
+            <span class="cal-month-label">${BULAN_FULL[calMonth - 1]} ${calYear}</span>
+            <button class="btn btn-sm" onclick="changeCalMonth(1)">Bulan Berikut ›</button>
+            ${!isThisMonth ? `<button class="btn btn-sm" onclick="goCalToday()">Hari Ini</button>` : ''}
+          </div>
+          <span style="font-size:12px;color:var(--muted);">Klik kotak tanggal untuk memindahkan jadwal ke tanggal tersebut.</span>
+        </div>
+        ${emptyHintHtml}
         <div class="table-wrap">
           <table class="gantt-table">
             <thead><tr>${th1}</tr><tr>${th2}</tr></thead>
             <tbody>${rows}</tbody>
           </table>
+        </div>
+        <div class="cal-legend">
+          <span class="cal-legend-item"><span class="cal-legend-dot" style="background:#2563eb"></span> SOC Bakso</span>
+          <span class="cal-legend-item"><span class="cal-legend-dot" style="background:#9333ea"></span> SOC Mie</span>
+          <span class="cal-legend-item"><span class="cal-legend-dot" style="background:#475569"></span> Lainnya</span>
+          <span class="cal-legend-item"><span class="cal-legend-dot" style="background:var(--gold)"></span> Hold</span>
+          <span class="cal-legend-item"><span class="cal-legend-dot done-ring"></span> Ring hijau = Selesai</span>
+          <span class="cal-legend-item"><span class="cal-legend-swatch"></span> Kolom biru = Hari Ini</span>
         </div>
       `;
     }
@@ -1290,8 +1451,10 @@
       const locs = Array.from(new Set(dayItems.map(function(i) { return i.location; }).filter(Boolean)));
       const crews = Array.from(new Set(dayItems.reduce(function(a, b) { return a.concat(b.pics || []); }, []))).sort();
 
+      const uniqueYears = new Set(dates.map(function(d) { return d.slice(0, 4); }));
+      const showYear = uniqueYears.size > 1 || (dates.length && Number(dates[0].slice(0, 4)) !== new Date().getFullYear());
       const dayBtns = dates.map(function(d, idx) {
-        return `<button class="btn btn-sm ${d === selectedCallDate ? 'btn-primary' : ''}" onclick="selectedCallDate='${esc(d)}';render()">Day ${idx + 1} · ${d.slice(8, 10)} Des</button>`;
+        return `<button class="btn btn-sm ${d === selectedCallDate ? 'btn-primary' : ''}" onclick="selectedCallDate='${esc(d)}';render()">Day ${idx + 1} · ${esc(formatCallDayLabel(d, showYear))}</button>`;
       }).join('');
 
       const tableRows = dayItems.map(function(it, i) {
@@ -1345,6 +1508,7 @@
     }
 
     function render() {
+      updateHeaderSubtitle();
       renderKpi();
       const filterBar = document.getElementById('filterBar');
       filterBar.style.display = currentTab === 'callsheet' ? 'none' : 'flex';
